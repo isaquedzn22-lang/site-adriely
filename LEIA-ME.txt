@@ -1,0 +1,32 @@
+SITE — DRA. ADRIELY NEIVA
+
+ARQUIVOS
+- index.html: estrutura e textos do site
+- style.css: identidade visual e responsividade
+- script.js: menu, botões de contato e avaliações
+- assets/adriely-neiva.png: foto original enviada
+
+ABRIR
+Extraia a pasta e abra index.html no navegador.
+
+ANTES DE PUBLICAR
+1. WhatsApp já configurado: +55 (13) 99637-4944. Os botões abrem a conversa no WhatsApp.
+2. Insira avaliações REAIS e AUTORIZADAS na lista CONFIG.avaliacoes.
+   Cada avaliação tem nome, nota (1 a 5), texto, origem e data (AAAA-MM-DD).
+   Avaliações não foram inventadas neste pacote.
+3. Confirme com a profissional os textos, local/região de atendimento, especialidades,
+   modalidades de serviço e os dados obrigatórios de identificação profissional,
+   incluindo o número do CRMV, antes da publicação.
+4. Se fizer referência a avaliações Google, use texto fiel, origem correta e autorização
+   quando aplicável. Não atribua nota ao Google sem conferir.
+5. Fontes são carregadas de Google Fonts, portanto usam internet.
+
+OBSERVAÇÃO
+Os botões e seções estão funcionais, mas agendamento de consulta depende de
+contato externo (WhatsApp configurado ou Instagram). Não há backend nem formulário
+que capture dados pessoais.
+
+Ícone da aba (favicon): assets/favicon.png e assets/favicon.ico.
+
+BOTÃO FLUTUANTE DO WHATSAPP
+O canto inferior direito exibe um botão roxo fixo para WhatsApp, inclusive no celular. O número é controlado por CONFIG.whatsapp no script.js.
