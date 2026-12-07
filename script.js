@@ -123,8 +123,6 @@ if (galleryDialog && typeof galleryDialog.showModal === 'function') {
     galleryDialog.showModal();
   }));
   galleryDialog.querySelector('.gallery-close').addEventListener('click', () => galleryDialog.close());
-  galleryDialog.querySelector('.gallery-prev').addEventListener('click', () => showGalleryPhoto(currentPhoto - 1));
-  galleryDialog.querySelector('.gallery-next').addEventListener('click', () => showGalleryPhoto(currentPhoto + 1));
   galleryDialog.addEventListener('close', () => lastGalleryFocus?.focus());
   galleryDialog.addEventListener('click', event => { if (event.target === galleryDialog) galleryDialog.close(); });
   galleryDialog.addEventListener('keydown', event => {
