@@ -188,6 +188,7 @@ const SITE_REVIEWS = {
   publishableKey: 'sb_publishable_gZnmyKsKafqlWIq-M1Jr5A_PFKDHt8_'
 };
 const reviewEndpoint = SITE_REVIEWS.url + '/rest/v1/avaliacoes';
+const reviewSubmitEndpoint = SITE_REVIEWS.url + '/functions/v1/rapid-api';
 const reviewHeaders = {
   apikey: SITE_REVIEWS.publishableKey,
   Authorization: 'Bearer ' + SITE_REVIEWS.publishableKey
@@ -253,23 +254,46 @@ if (siteReviewForm) {
       feedback.classList.add('error');
       return;
     }
+    // O Turnstile é validado novamente no servidor antes da inserção no banco.
+    const token = String(fields.get('cf-turnstile-response') || '');
+    if (!token) {
+      feedback.textContent = 'Conclua a verificação de segurança para enviar.';
+      feedback.classList.add('error');
+      return;
+    }
     sendButton.disabled = true;
     feedback.textContent = 'Enviando sua avaliação...';
     try {
-      const response = await fetch(reviewEndpoint, {
+      const response = await fetch(reviewSubmitEndpoint, {
         method: 'POST',
-        headers: {...reviewHeaders, 'Content-Type': 'application/json', Prefer: 'return=minimal'},
-        body: JSON.stringify({nome, nota, comentario})
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: SITE_REVIEWS.publishableKey
+        },
+        body: JSON.stringify({nome, nota, comentario, token})
       });
-      if (!response.ok) throw new Error('Falha ao enviar a avaliação');
+      if (!response.ok) {
+        let errorMessage = 'Não foi possível enviar agora. Tente novamente mais tarde.';
+        try {
+          const serverError = await response.json();
+          if (response.status === 403 && serverError.error === 'Verificação de segurança inválida') {
+            errorMessage = 'A verificação expirou ou não foi aceita. Tente novamente.';
+          }
+        } catch (_) {}
+        throw new Error(errorMessage);
+      }
       siteReviewForm.reset();
       feedback.textContent = 'Avaliação recebida! Ela ficará pendente até a aprovação.';
     } catch (error) {
-      feedback.textContent = 'Não foi possível enviar agora. Tente novamente mais tarde.';
+      feedback.textContent = error.message || 'Não foi possível enviar agora. Tente novamente mais tarde.';
       feedback.classList.add('error');
       console.warn('Erro no envio de avaliação:', error);
     } finally {
       sendButton.disabled = false;
+      // Tokens do Turnstile expiram e só podem ser validados uma vez.
+      if (window.turnstile && typeof window.turnstile.reset === 'function') {
+        window.turnstile.reset();
+      }
     }
   });
 }

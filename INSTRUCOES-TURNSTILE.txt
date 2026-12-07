@@ -1,0 +1,21 @@
+ADRIELY NEIVA — PROTEÇÃO DE AVALIAÇÕES (CLOUDFLARE + SUPABASE)
+
+O formulário agora usa a Site Key pública do Turnstile.
+No envio, o JavaScript envia nome, nota, comentário e token à Edge Function publicada em:
+https://gapipdfdetnjaozyebwv.supabase.co/functions/v1/rapid-api
+A leitura das avaliações aprovadas continua usando a REST API do Supabase.
+
+1. Confira se o widget Turnstile autoriza os hostnames adrielyneiva.com.br, www.adrielyneiva.com.br e isaquedzn22-lang.github.io.
+2. Confirme que a função /rapid-api corresponde ao código enviado: validação Turnstile, gravação status pendente, origem e OPTIONS. Conferir Logs da função após teste.
+3. Verifique em Edge Functions > Secrets que TURNSTILE_SECRET_KEY contém a chave atual, rotacionada após a exposição anterior.
+4. Publique os arquivos no GitHub Pages. Faça uma avaliação de teste e confirme que surge PENDENTE no Table Editor. Depois aprove-a e confirme que aparece no site. Apague a avaliação de teste após validação.
+5. APENAS DEPOIS DO TESTE BEM-SUCEDIDO, bloquear o INSERT público na tabela via SQL Editor:
+
+REVOKE INSERT ON public.avaliacoes FROM anon, authenticated;
+DROP POLICY IF EXISTS "Enviar avaliacoes pendentes" ON public.avaliacoes;
+
+6. Verifique que com a chave pública não é possível inserir diretamente em /rest/v1/avaliacoes; apenas a função deve fazer a escrita.
+7. O Turnstile não substitui rate limiting. Implementar controle de taxa do lado servidor para reduzir abuso e custos.
+8. Nunca colocar TURNSTILE_SECRET_KEY, service_role ou sb_secret no HTML, JS ou GitHub.
+
+IMPORTANTE: Não foi possível testar a chamada de rede ao Supabase/Cloudflare neste ambiente. Não execute a etapa 5 antes do teste completo.

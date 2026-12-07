@@ -30,8 +30,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=supabase20261207">
-  <script defer src="script.js?v=supabase20261207"></script>
+  <link rel="stylesheet" href="style.css?v=turnstile20261207b">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script defer src="script.js?v=turnstile20261207b"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -133,6 +134,10 @@
     <label>Seu comentário <textarea name="comentario" minlength="10" maxlength="2000" required rows="4" placeholder="Conte sua experiência com o atendimento"></textarea></label>
     <label class="site-review-consent"><input type="checkbox" name="consentimento" required> Autorizo a publicação do meu nome e comentário após a moderação da Dra. Adriely.</label>
     <div class="site-review-hp" aria-hidden="true"><label>Não preencher<input type="text" name="pagina" tabindex="-1" autocomplete="off"></label></div>
+    <div class="site-turnstile-wrap">
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGksT5t94DAW7J4_" data-theme="light" aria-label="Verificação anti-spam"></div>
+      <p class="site-turnstile-caption">Verificação de segurança para evitar avaliações automáticas.</p>
+    </div>
     <button type="submit" class="btn btn-primary" id="site-review-submit">Enviar avaliação</button>
     <p id="site-review-feedback" role="status" aria-live="polite"></p>
   </form>
