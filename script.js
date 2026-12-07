@@ -43,6 +43,18 @@ document.querySelectorAll('.js-contact').forEach(link => {
   link.rel = 'noopener noreferrer';
 });
 
+
+// Chamada exclusiva para atendimento domiciliar: não altera as demais consultas.
+const mensagemDomiciliar = 'Olá, Dra. Adriely! Gostaria de solicitar um atendimento veterinário domiciliar para meu pet. Poderia me informar sobre a disponibilidade e as regiões atendidas?';
+const contatoDomiciliar = whatsapp
+  ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagemDomiciliar)}`
+  : CONFIG.instagram;
+document.querySelectorAll('.js-home-visit').forEach(link => {
+  link.href = contatoDomiciliar;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+});
+
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
