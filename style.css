@@ -119,3 +119,6 @@
     object-fit: contain;
   }
 }
+
+/* Foto principal um pouco maior apenas em celulares; mantém proporção natural. */
+@media (max-width:580px){.hero-visual{width:min(92%,375px);max-width:375px;margin:8px auto 0}.hero-image-frame{height:auto;aspect-ratio:auto}.hero-image-frame img{width:100%;height:auto;max-height:none;object-fit:contain}}
