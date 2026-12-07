@@ -3,17 +3,37 @@
   whatsapp: somente números com código do país e DDD. Ex.: "5511999999999".
   Se estiver vazio, todos os botões de contato usam o Instagram.
 
-  AVALIAÇÕES: não invente depoimentos. Insira somente avaliações reais
-  com permissão de publicação. Exemplo de formato (não é uma avaliação real):
-  { nome: "Nome autorizado", nota: 5, texto: "Texto autorizado", origem: "Google", data: "2026-11-20" }
-  A data deve seguir AAAA-MM-DD. Evite divulgar sobrenomes ou fotos sem autorização.
+  Avaliações: depoimentos fornecidos pelo responsável pelo site, atribuídos
+  aos autores indicados. Nota geral de 5,0 informada pelo responsável.
+  Os três autores receberam 5 estrelas cada, conforme confirmação do responsável. Não inventar datas absolutas.
 */
 const CONFIG = {
   whatsapp: "5513996374944",
   instagram: "https://www.instagram.com/adrielyneiva/",
   mensagemWhatsapp: "Olá, Dra. Adriely! Gostaria de saber mais sobre os atendimentos e agendar uma consulta.",
+  notaGeralGoogle: 5.0, // Nota geral informada pelo responsável pelo site, não recalculada pelos 3 comentários.
   avaliacoes: [
-    // Cole aqui avaliações reais e autorizadas.
+    {
+      nome: "Larissa Pestana",
+      nota: 5,
+      texto: "Excelente profissional, super atenciosa aos detalhes e carinhosa, cuida do meu doguinho como ninguém. Obrigada, Dra Adriely por toda atenção, indico de olhos fechados!",
+      origem: "Avaliação no Google",
+      url: "https://www.google.com/maps/contrib/112177643061183202358/reviews?hl=pt-BR"
+    },
+    {
+      nome: "Lucca Benetti",
+      nota: 5,
+      texto: "Excelente profissional, salvou meu bichinho quando eu achava que o caso não teria mais solução, de fato um anjo, obrigado por isso!",
+      origem: "Avaliação no Google",
+      url: "https://www.google.com/maps/contrib/108364380148748064727/reviews?hl=pt-BR"
+    },
+    {
+      nome: "Eduarda Belonio",
+      nota: 5,
+      texto: "Médica Veterinária excelente! Meu cachorrinho passou mal e não conhecia nenhuma clínica de confiança, Dra. Adriely veio até minha casa e graças a Deus resolveu o problema do meu bebê.\nExtremamente atenciosa, compreensiva e ágil! Indico de olhos fechados! Obrigada Dra.",
+      origem: "Avaliação no Google",
+      url: "https://www.google.com/maps/contrib/110401955059659496669/reviews?hl=pt-BR"
+    }
   ]
 };
 
@@ -60,8 +80,7 @@ if (year) year.textContent = new Date().getFullYear();
 
 const validReviews = CONFIG.avaliacoes.filter(review =>
   review && typeof review.nome === 'string' && review.nome.trim() &&
-  typeof review.texto === 'string' && review.texto.trim() &&
-  Number.isInteger(review.nota) && review.nota >= 1 && review.nota <= 5
+  typeof review.texto === 'string' && review.texto.trim()
 );
 const reviewList = document.getElementById('reviews-list');
 const reviewEmpty = document.getElementById('reviews-empty');
@@ -70,30 +89,49 @@ if (validReviews.length && reviewList && reviewEmpty && reviewSummary) {
   reviewEmpty.hidden = true;
   reviewEmpty.style.display = 'none';
   reviewSummary.hidden = false;
-  const average = validReviews.reduce((sum, review) => sum + review.nota, 0) / validReviews.length;
-  reviewSummary.textContent = `${average.toFixed(1).replace('.', ',')} / 5 • ${validReviews.length} ${validReviews.length === 1 ? 'avaliação publicada' : 'avaliações publicadas'}`;
+  reviewSummary.innerHTML = '';
+
+  // A nota de 5,0 refere-se ao perfil Google, conforme informação do responsável.
+  // Ela não é uma média calculada a partir dos três depoimentos abaixo.
+  const overall = document.createElement('div');
+  overall.className = 'google-rating-overall';
+  const score = document.createElement('strong');
+  score.textContent = CONFIG.notaGeralGoogle.toFixed(1).replace('.', ',') + ' / 5';
+  const stars = document.createElement('span');
+  stars.className = 'review-stars';
+  stars.setAttribute('aria-label', 'Nota geral informada: 5 de 5 estrelas');
+  stars.textContent = '★★★★★';
+  const detail = document.createElement('small');
+  detail.textContent = 'Nota geral do perfil no Google (informada pela responsável) · 3 depoimentos selecionados';
+  overall.append(score, stars, detail);
+  reviewSummary.appendChild(overall);
+
   validReviews.forEach(review => {
     const card = document.createElement('article');
     card.className = 'review-card';
-    const stars = document.createElement('div');
-    stars.className = 'review-stars';
-    stars.setAttribute('aria-label', `${review.nota} de 5 estrelas`);
-    stars.textContent = '★'.repeat(review.nota) + '☆'.repeat(5 - review.nota);
+    const source = document.createElement('span');
+    source.className = 'review-source';
+    source.textContent = 'Depoimento publicado no Google';
+    const individualStars = document.createElement('div');
+    individualStars.className = 'review-stars review-stars-individual';
+    individualStars.textContent = '★★★★★';
+    individualStars.setAttribute('aria-label', `${review.nota} de 5 estrelas`);
     const quote = document.createElement('blockquote');
     quote.textContent = `“${review.texto}”`;
     const footer = document.createElement('footer');
-    footer.textContent = review.nome;
-    if (review.origem || review.data) {
-      const detail = document.createElement('span');
-      let dateLabel = '';
-      if (typeof review.data === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(review.data)) {
-        const [y, m, d] = review.data.split('-');
-        dateLabel = `${d}/${m}/${y}`;
-      }
-      detail.textContent = [review.origem, dateLabel].filter(Boolean).join(' • ');
-      footer.appendChild(detail);
+    const name = document.createElement('strong');
+    name.textContent = review.nome;
+    footer.appendChild(name);
+    if (review.url && /^https:\/\/www\.google\.com\/maps\/contrib\//.test(review.url)) {
+      const link = document.createElement('a');
+      link.href = review.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Ver avaliações do autor no Google';
+      link.className = 'review-author-link';
+      footer.appendChild(link);
     }
-    card.append(stars, quote, footer);
+    card.append(source, individualStars, quote, footer);
     reviewList.appendChild(card);
   });
 }
