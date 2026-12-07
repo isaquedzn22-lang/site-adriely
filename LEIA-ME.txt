@@ -30,3 +30,7 @@ que capture dados pessoais.
 
 BOTÃO FLUTUANTE DO WHATSAPP
 O canto inferior direito exibe um botão roxo fixo para WhatsApp, inclusive no celular. O número é controlado por CONFIG.whatsapp no script.js.
+
+
+ATUALIZAÇÃO GALERIA (07/12/2026):
+A foto inicial agora é assets/galeria-02.webp e, ao clicar nela, a página rola até a seção Galeria, com 8 fotos reais. Clicar nas fotos abre um visualizador com botões anterior/próxima.

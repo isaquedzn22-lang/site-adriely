@@ -1,0 +1,36 @@
+SITE DRA. ADRIELY NEIVA - SEO E PUBLICAÇÃO
+
+1. Dominio oficial planejado: https://adrielyneiva.com.br/ (informado pelo proprietario do site).
+   Confirme que esta é a URL FINAL da página inicial. Se o site estiver
+   em https://usuario.github.io/repositorio/ ou em domínio próprio,
+   substitua o endereço usado em sitemap.xml, robots.txt, index.html
+   (canonical, Open Graph, Twitter, Schema.org) e no link de voltar do 404.html.
+
+2. Faça upload de TODOS os arquivos na raiz publicada do site, mantendo
+   assets/ e o arquivo oculto .nojekyll. No GitHub, use Add file > Upload files,
+   sem omitir arquivos ocultos.
+
+3. Search Console: cadastrar a propriedade correta; confirmar
+   verificação; enviar sitemap.xml após publicação. Sitemap não garante
+   indexação. robots.txt serve ao rastreamento, NÃO protege arquivos privados.
+
+4. SEO local: confirmar cidade, regiões atendidas e registro CRMV antes
+   de inserir no site. Não inventar endereço, especialidades, depoimentos
+   ou nota de avaliação. Tag meta keywords foi incluída a pedido, mas
+   não é fator de ranqueamento do Google.
+
+5. Segurança: publicar via HTTPS/GitHub Pages; não incluir senhas,
+   tokens, chaves de API ou dados pessoais de tutores no repositório;
+   pedir autorização antes de publicar depoimentos. O site é estático e
+   não coleta dados por formulário neste pacote. O GitHub Pages não
+   permite configurar arbitrariamente cabeçalhos HTTP de segurança;
+   arquivos _headers e .htaccess NÃO funcionariam ali.
+
+6. O site.webmanifest serve aos metadados de instalação/navegador,
+   não torna o site um aplicativo offline nem aumenta segurança.
+
+7. O favicon, a galeria mobile em coluna e o WhatsApp (13) 99637-4944
+   foram mantidos. A imagem usada como fundo da abertura no celular
+   foi REMOVIDA; a imagem de destaque volta ao bloco normal da página.
+
+DOMINIO PERSONALIZADO: Configure adrielyneiva.com.br em Settings > Pages > Custom domain no GitHub. Configure os registros DNS (A/AAAA para o dominio raiz conforme documentacao atual do GitHub Pages) no registrador e aguarde propagacao. O arquivo CNAME incluido ajuda a manter o dominio configurado, mas nao substitui os registros DNS. Ative Enforce HTTPS quando disponivel. Acesse https://adrielyneiva.com.br/sitemap.xml para conferir antes de enviar ao Google Search Console.

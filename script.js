@@ -99,3 +99,36 @@ if ('IntersectionObserver' in window) {
 } else {
   document.querySelectorAll('.reveal').forEach(item => item.classList.add('visible'));
 }
+
+
+// Galeria: foto clicada abre em tamanho ampliado, com navegação por setas.
+const galleryButtons = [...document.querySelectorAll('.gallery-item')];
+const galleryDialog = document.getElementById('foto-ampliada');
+const galleryLargeImage = document.getElementById('gallery-large-image');
+const galleryCaption = document.getElementById('gallery-caption');
+let currentPhoto = 0;
+let lastGalleryFocus = null;
+function showGalleryPhoto(index) {
+  if (!galleryButtons.length || !galleryLargeImage) return;
+  currentPhoto = (index + galleryButtons.length) % galleryButtons.length;
+  const thumbnail = galleryButtons[currentPhoto].querySelector('img');
+  galleryLargeImage.src = thumbnail.src;
+  galleryLargeImage.alt = thumbnail.alt;
+  galleryCaption.textContent = `Foto ${currentPhoto + 1} de ${galleryButtons.length}`;
+}
+if (galleryDialog && typeof galleryDialog.showModal === 'function') {
+  galleryButtons.forEach((button, index) => button.addEventListener('click', () => {
+    lastGalleryFocus = button;
+    showGalleryPhoto(index);
+    galleryDialog.showModal();
+  }));
+  galleryDialog.querySelector('.gallery-close').addEventListener('click', () => galleryDialog.close());
+  galleryDialog.querySelector('.gallery-prev').addEventListener('click', () => showGalleryPhoto(currentPhoto - 1));
+  galleryDialog.querySelector('.gallery-next').addEventListener('click', () => showGalleryPhoto(currentPhoto + 1));
+  galleryDialog.addEventListener('close', () => lastGalleryFocus?.focus());
+  galleryDialog.addEventListener('click', event => { if (event.target === galleryDialog) galleryDialog.close(); });
+  galleryDialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); showGalleryPhoto(currentPhoto - 1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); showGalleryPhoto(currentPhoto + 1); }
+  });
+}
