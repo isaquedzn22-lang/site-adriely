@@ -180,3 +180,97 @@ if (galleryDialog && typeof galleryDialog.showModal === 'function') {
     if (event.key === 'ArrowRight') { event.preventDefault(); showGalleryPhoto(currentPhoto + 1); }
   });
 }
+
+
+// Supabase: somente URL e chave publishable (públicas). Nunca inserir service_role/secret key.
+const SITE_REVIEWS = {
+  url: 'https://gapipdfdetnjaozyebwv.supabase.co',
+  publishableKey: 'sb_publishable_gZnmyKsKafqlWIq-M1Jr5A_PFKDHt8_'
+};
+const reviewEndpoint = SITE_REVIEWS.url + '/rest/v1/avaliacoes';
+const reviewHeaders = {
+  apikey: SITE_REVIEWS.publishableKey,
+  Authorization: 'Bearer ' + SITE_REVIEWS.publishableKey
+};
+function createSiteReviewCard(item) {
+  const card = document.createElement('article');
+  card.className = 'review-card';
+  const label = document.createElement('span');
+  label.className = 'review-source';
+  label.textContent = 'Avaliação enviada pelo site';
+  const stars = document.createElement('div');
+  stars.className = 'review-stars review-stars-individual';
+  stars.textContent = '★'.repeat(item.nota) + '☆'.repeat(5 - item.nota);
+  stars.setAttribute('aria-label', item.nota + ' de 5 estrelas');
+  const quote = document.createElement('blockquote');
+  quote.textContent = '“' + item.comentario + '”';
+  const footer = document.createElement('footer');
+  const author = document.createElement('strong');
+  author.textContent = item.nome;
+  footer.append(author);
+  card.append(label, stars, quote, footer);
+  return card;
+}
+async function loadSiteReviews() {
+  const list = document.getElementById('site-review-cards');
+  const empty = document.getElementById('site-review-none');
+  if (!list) return;
+  try {
+    const response = await fetch(reviewEndpoint + '?select=id,nome,nota,comentario,criado_em&status=eq.aprovado&order=criado_em.desc&limit=30', {
+      headers: reviewHeaders, cache: 'no-store'
+    });
+    if (!response.ok) throw new Error('Falha ao consultar comentários');
+    const results = await response.json();
+    list.replaceChildren();
+    for (const item of results) {
+      if (Number.isInteger(item.nota) && item.nota >= 1 && item.nota <= 5 &&
+          typeof item.nome === 'string' && typeof item.comentario === 'string') {
+        list.append(createSiteReviewCard(item));
+      }
+    }
+    if (empty) empty.hidden = list.childElementCount > 0;
+  } catch (error) {
+    if (empty) empty.textContent = 'Não foi possível carregar as avaliações neste momento.';
+    console.warn('Avaliações indisponíveis:', error);
+  }
+}
+const siteReviewForm = document.getElementById('site-review-form');
+if (siteReviewForm) {
+  siteReviewForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const feedback = document.getElementById('site-review-feedback');
+    const sendButton = document.getElementById('site-review-submit');
+    const fields = new FormData(siteReviewForm);
+    feedback.classList.remove('error');
+    if (fields.get('pagina')) return;
+    const nome = String(fields.get('nome') || '').trim();
+    const comentario = String(fields.get('comentario') || '').trim();
+    const nota = Number(fields.get('nota'));
+    if (nome.length < 2 || nome.length > 100 || comentario.length < 10 ||
+        comentario.length > 2000 || !Number.isInteger(nota) || nota < 1 || nota > 5 ||
+        !fields.has('consentimento')) {
+      feedback.textContent = 'Confira os campos e aceite a autorização para publicar.';
+      feedback.classList.add('error');
+      return;
+    }
+    sendButton.disabled = true;
+    feedback.textContent = 'Enviando sua avaliação...';
+    try {
+      const response = await fetch(reviewEndpoint, {
+        method: 'POST',
+        headers: {...reviewHeaders, 'Content-Type': 'application/json', Prefer: 'return=minimal'},
+        body: JSON.stringify({nome, nota, comentario})
+      });
+      if (!response.ok) throw new Error('Falha ao enviar a avaliação');
+      siteReviewForm.reset();
+      feedback.textContent = 'Avaliação recebida! Ela ficará pendente até a aprovação.';
+    } catch (error) {
+      feedback.textContent = 'Não foi possível enviar agora. Tente novamente mais tarde.';
+      feedback.classList.add('error');
+      console.warn('Erro no envio de avaliação:', error);
+    } finally {
+      sendButton.disabled = false;
+    }
+  });
+}
+loadSiteReviews();

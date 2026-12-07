@@ -1,0 +1,20 @@
+AVALIAÇÕES COM SUPABASE — DRA. ADRIELY NEIVA
+
+O formulário envia nome, nota e comentário para public.avaliacoes com status 'pendente'.
+Ao aprovar uma linha no Table Editor (status='aprovado'), ela aparecerá para todos após recarregar a página.
+As avaliações enviadas pelo site são separadas das avaliações do Google.
+
+CONFIGURAÇÃO:
+1. Na aba do projeto Supabase, confira Project Settings > Data API > Exposed schemas.
+   Se 'public' não estiver exposto, adicione apenas após revisar as permissões de RLS.
+2. Confirme os grants e RLS já configurados.
+3. Faça teste de envio e aprovação com uma avaliação de teste (depois apague no Table Editor).
+4. IMPORTANTE: antes de divulgar o formulário, implementar verificação antispam de servidor
+   (Cloudflare Turnstile com Edge Function ou solução equivalente) e controle de taxa.
+   O campo honeypot do frontend não é suficiente para proteção contra bots.
+5. Se uma secret key do Supabase foi compartilhada, revogue-a/rotacione-a em API Keys.
+   Nunca publique uma secret key nem a senha do banco no código ou no GitHub.
+6. O formulário solicita consentimento para exibição do nome e texto publicamente.
+   Para produção, avalie uma política de privacidade e procedimento para remoção de comentários.
+
+SITE: https://adrielyneiva.com.br

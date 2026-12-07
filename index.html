@@ -30,8 +30,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261207-avaliar">
-  <script defer src="script.js?v=20261207-avaliar"></script>
+  <link rel="stylesheet" href="style.css?v=supabase20261207">
+  <script defer src="script.js?v=supabase20261207"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -110,7 +110,40 @@
       <div id="reviews-summary" class="reviews-summary" hidden></div>
       <div id="reviews-list" class="reviews-grid" aria-live="polite"></div>
       <div id="avaliar" class="review-submit-callout"><div><span class="review-submit-eyebrow">SUA EXPERIÊNCIA IMPORTA</span><h3>Já foi atendido pela Dra. Adriely?</h3><p>Compartilhe sua experiência no Google. A avaliação será publicada na plataforma, de acordo com as regras do Google, e poderá ser consultada por outros tutores.</p></div><a class="btn btn-primary review-submit-button" href="https://www.google.com/maps/place/Adriely+Neiva+-+M%C3%A9dica+Veterin%C3%A1ria/data=!4m2!3m1!1s0x0:0xdd75ab2fc9b0d18d?sa=X&amp;ved=1t:2428&amp;ictx=111" target="_blank" rel="noopener noreferrer">Deixar minha avaliação no Google</a></div>
-      <div class="reviews-google-footer"><a href="https://www.google.com/maps/place/Adriely+Neiva+-+M%C3%A9dica+Veterin%C3%A1ria/data=!4m2!3m1!1s0x0:0xdd75ab2fc9b0d18d?sa=X&amp;ved=1t:2428&amp;ictx=111" target="_blank" rel="noopener noreferrer" class="btn btn-primary google-reviews-link">Consultar avaliações no Google</a></div>
+      <section class="site-review-section" aria-labelledby="deixar-avaliacao">
+  <div class="site-review-heading">
+    <span class="section-kicker">SUA OPINIÃO IMPORTA</span>
+    <h3 id="deixar-avaliacao">Avalie também pelo nosso site</h3>
+    <p>Dê sua nota e conte como foi o atendimento. Seu comentário ficará pendente até ser aprovado e só então aparecerá publicamente.</p>
+  </div>
+  <form id="site-review-form" class="site-review-form">
+    <div class="site-review-row">
+      <label>Seu nome <input type="text" name="nome" maxlength="100" minlength="2" autocomplete="name" required></label>
+      <label>Nota
+        <select name="nota" required>
+          <option value="">Escolha uma nota</option>
+          <option value="5">★★★★★ — 5 estrelas</option>
+          <option value="4">★★★★☆ — 4 estrelas</option>
+          <option value="3">★★★☆☆ — 3 estrelas</option>
+          <option value="2">★★☆☆☆ — 2 estrelas</option>
+          <option value="1">★☆☆☆☆ — 1 estrela</option>
+        </select>
+      </label>
+    </div>
+    <label>Seu comentário <textarea name="comentario" minlength="10" maxlength="2000" required rows="4" placeholder="Conte sua experiência com o atendimento"></textarea></label>
+    <label class="site-review-consent"><input type="checkbox" name="consentimento" required> Autorizo a publicação do meu nome e comentário após a moderação da Dra. Adriely.</label>
+    <div class="site-review-hp" aria-hidden="true"><label>Não preencher<input type="text" name="pagina" tabindex="-1" autocomplete="off"></label></div>
+    <button type="submit" class="btn btn-primary" id="site-review-submit">Enviar avaliação</button>
+    <p id="site-review-feedback" role="status" aria-live="polite"></p>
+  </form>
+  <div class="site-review-published">
+    <h3>Avaliações recebidas pelo site</h3>
+    <p>Os depoimentos abaixo são enviados diretamente no site e não fazem parte da nota do Google.</p>
+    <div id="site-review-cards" class="reviews-grid" aria-live="polite"></div>
+    <p id="site-review-none">Nenhum comentário aprovado por enquanto.</p>
+  </div>
+</section>
+<div class="reviews-google-footer"><a href="https://www.google.com/maps/place/Adriely+Neiva+-+M%C3%A9dica+Veterin%C3%A1ria/data=!4m2!3m1!1s0x0:0xdd75ab2fc9b0d18d?sa=X&amp;ved=1t:2428&amp;ictx=111" target="_blank" rel="noopener noreferrer" class="btn btn-primary google-reviews-link">Consultar avaliações no Google</a></div>
       <div id="reviews-empty" class="reviews-empty"><div class="reviews-empty-icon" aria-hidden="true">★★★★★</div><h3>Avaliações dos tutores no Google</h3><p>Consulte os comentários publicados no perfil da Dra. Adriely no Google. Os depoimentos individuais serão exibidos aqui após conferência do texto e da autoria.</p><a href="https://www.google.com/maps/place/Adriely+Neiva+-+M%C3%A9dica+Veterin%C3%A1ria/data=!4m2!3m1!1s0x0:0xdd75ab2fc9b0d18d?sa=X&amp;ved=1t:2428&amp;ictx=111" target="_blank" rel="noopener noreferrer" class="btn btn-primary google-reviews-link">Consultar avaliações no Google</a></div>
     </div></section>
 
